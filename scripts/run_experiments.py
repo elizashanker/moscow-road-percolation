@@ -26,7 +26,7 @@ def sha256(path):
 
 def write_csv(path, rows):
     with path.open("w", newline="", encoding="utf-8") as output:
-        writer = csv.DictWriter(output, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(output, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -166,7 +166,10 @@ def run(config_path, data, reports, pilot):
             ["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parents[1],
             capture_output=True, text=True, check=False,
         ).stdout.strip(),
-        "versions": {name: version(name) for name in ("networkx", "osmnx", "geopandas", "shapely", "pyproj")},
+        "versions": {
+            name: version(name)
+            for name in ("networkx", "osmnx", "geopandas", "shapely", "pyproj", "numpy", "matplotlib")
+        },
         "python": sys.version,
         "repetitions": repetitions,
         "q_requested": qs,

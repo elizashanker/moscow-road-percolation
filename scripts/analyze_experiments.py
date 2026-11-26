@@ -71,10 +71,12 @@ def bootstrap(curves, samples, rng):
     n = len(curves)
 
     # Each weight counts how many times a whole trajectory was selected.
-    weights = rng.multinomial(n, np.full(n, 1 / n), size=samples) / n
+    counts = rng.multinomial(n, np.full(n, 1 / n), size=samples)
     for metric in ("s1", "s2"):
         values = np.array([[row[metric] for row in run] for run in curves])
-        boot_means = weights @ values
+        boot_means = (counts @ values) / n
+        constant = np.all(values == values[0], axis=0)
+        boot_means[:, constant] = values[0, constant]
         lower, upper = np.quantile(boot_means, [0.025, 0.975], axis=0)
         for row, low, high in zip(summary, lower, upper):
             row[f"{metric}_lower_95"] = low
