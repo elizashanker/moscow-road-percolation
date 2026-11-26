@@ -95,16 +95,20 @@ def curve(graph, order, fractions):
             current.remove_edge(*edge)
             removed_length += lengths.get(edge, 0.0)
             removed += 1
+        closed_length = min(removed_length, total_length) if total_length is not None else None
+        if count == m0:
+            closed_length = total_length
         sizes = sorted((len(c) for c in nx.connected_components(current)), reverse=True)
         rows.append({
             "q_requested": requested,
             "q": count / m0,
             "removed_edges": count,
+            "removed_length_m": closed_length,
             "s1": sizes[0] / n0,
             "s2": (sizes[1] if len(sizes) > 1 else 0) / n0,
             "components": len(sizes),
             "removed_length_fraction": (
-                removed_length / total_length if total_length else None
+                closed_length / total_length if total_length else None
             ),
         })
     return rows
