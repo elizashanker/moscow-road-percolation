@@ -138,14 +138,31 @@ class SimulationTests(unittest.TestCase):
         self.assertEqual((result[1]["s1"], result[1]["s2"]), (0.5, 0.5))
 
     def test_peak_of_mean_is_not_mean_of_peaks(self):
-        first = [{"q_requested": q, "q": q, "s1": 1, "s2": s} for q, s in [(0, 0), (0.25, 0.6), (0.5, 0.4), (0.75, 0.0), (1, 0)]]
-        second = [{"q_requested": q, "q": q, "s1": 1, "s2": s} for q, s in [(0, 0), (0.25, 0.0), (0.5, 0.5), (0.75, 0.2), (1, 0)]]
-        self.assertEqual(threshold_candidates(mean_curve([first, second])), [0.5])
-        self.assertNotEqual((0.25 + 0.5) / 2, 0.5)
+        graph = nx.path_graph(7)
+        fractions = [0, 0.17, 0.34, 0.5, 0.67, 0.84, 1]
+        first = curve(graph, [(2, 3), (0, 1), (4, 5), (1, 2), (3, 4), (5, 6)], fractions)
+        second = curve(graph, [(0, 1), (3, 4), (1, 2), (4, 5), (2, 3), (5, 6)], fractions)
+        self.assertEqual([row["s2"] for row in first], [n / 7 for n in [0, 3, 2, 2, 2, 1, 1]])
+        self.assertEqual([row["s2"] for row in second], [n / 7 for n in [0, 1, 3, 2, 2, 1, 1]])
+
+        summary = mean_curve([first, second])
+        self.assertEqual([row["q"] for row in summary], [k / 6 for k in range(7)])
+        self.assertEqual([row["q_requested"] for row in summary], fractions)
+        for row, numerator in zip(summary, [0, 4, 5, 4, 4, 2, 2]):
+            self.assertAlmostEqual(row["mean_s2"], numerator / 14)
+            self.assertEqual(row["repetitions"], 2)
+        self.assertEqual(threshold_candidates(summary), [2 / 6])
 
     def test_plateau_is_reported(self):
-        summary = [{"q": 0.2, "mean_s2": 0.3}, {"q": 0.4, "mean_s2": 0.3}]
-        self.assertEqual(threshold_candidates(summary), [0.2, 0.4])
+        graph = nx.path_graph(5)
+        fractions = [0, 0.3, 0.5, 0.75, 1]
+        first = curve(graph, [(1, 2), (0, 1), (2, 3), (3, 4)], fractions)
+        second = curve(graph, [(0, 1), (2, 3), (1, 2), (3, 4)], fractions)
+        summary = mean_curve([first, second])
+
+        for row, expected in zip(summary, [0, 0.3, 0.3, 0.2, 0.2]):
+            self.assertAlmostEqual(row["mean_s2"], expected)
+        self.assertEqual(threshold_candidates(summary), [0.25, 0.5])
 
     def test_local_order(self):
         graph = nx.path_graph(4)
@@ -214,6 +231,22 @@ class SimulationTests(unittest.TestCase):
             random_order(nx.DiGraph([(1, 2)]), 0)
         with self.assertRaises(ValueError):
             curve(graph, [(0, 1)], [0])
+
+    def test_control_graph_metrics_and_achieved_budget(self):
+        graph = nx.MultiGraph()
+        graph.add_nodes_from(range(4))
+        order = [(0, 1, "first"), (0, 1, "second"), (1, 2, "bridge")]
+        graph.add_edges_from(order)
+
+        fractions = [0, 0.4, 0.7, 1]
+        rows = curve(graph, order, fractions)
+
+        self.assertEqual([row["q_requested"] for row in rows], fractions)
+        self.assertEqual([row["q"] for row in rows], [0, 1 / 3, 2 / 3, 1])
+        self.assertEqual([row["removed_edges"] for row in rows], [0, 1, 2, 3])
+        self.assertEqual([row["components"] for row in rows], [2, 2, 3, 4])
+        self.assertEqual([row["s1"] for row in rows], [0.75, 0.75, 0.5, 0.25])
+        self.assertEqual([row["s2"] for row in rows], [0.25, 0.25, 0.25, 0.25])
 
 
 if __name__ == "__main__":
