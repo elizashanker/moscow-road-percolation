@@ -1,5 +1,6 @@
 """Metrics preserve the initial node set and account for multigraph keys."""
 
+from fractions import Fraction
 from math import floor, isclose, isfinite
 from random import Random
 
@@ -45,7 +46,7 @@ def local_order(graph, center, seed):
 
 
 def curve(graph, order, fractions):
-    """Evaluate a nested closure sequence without changing the input graph."""
+    """Evaluate nested closures on a copy, treating float fractions as decimals."""
     edges = edge_ids(graph)
     n0, m0 = len(graph), len(edges)
     if not n0 or not m0:
@@ -67,7 +68,7 @@ def curve(graph, order, fractions):
     removed, removed_length = 0, 0.0
     rows = []
     for requested in qs:
-        count = min(m0, floor(requested * m0 + 1e-10))
+        count = floor(Fraction(str(requested)) * m0)
         while removed < count:
             edge = order[removed]
             current.remove_edge(*edge)
