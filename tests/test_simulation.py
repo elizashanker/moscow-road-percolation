@@ -2,6 +2,113 @@ import unittest
 import networkx as nx
 
 from road_percolation.simulation import curve, local_order, mean_curve, random_order, threshold_candidates
+from road_percolation.simulation import sample_local_center
+
+
+class LocalScenarioTests(unittest.TestCase):
+    def test_ties_preserve_seeded_order_and_parallel_keys(self):
+        graph = nx.MultiGraph()
+        graph.add_nodes_from([
+            (0, {"x": -2, "y": 0}), (1, {"x": 2, "y": 0}),
+            (2, {"x": 8, "y": 0}), (3, {"x": 12, "y": 0}),
+        ])
+        graph.add_edge(2, 3, key="far")
+        graph.add_edge(0, 1, key="first")
+        graph.add_edge(0, 1, key="second")
+        orders = set()
+        for seed in range(6):
+            order = local_order(graph, (0, 0), seed)
+            tied = [edge for edge in random_order(graph, seed) if edge[2] != "far"]
+            self.assertEqual(order, tied + [(2, 3, "far")])
+            self.assertEqual(order, local_order(graph, (0, 0), seed))
+            orders.add(tuple(order))
+        self.assertEqual(len(orders), 2)
+
+    def test_local_closures_are_nested_and_match_random_budget(self):
+        graph = nx.path_graph(5)
+        for node in graph:
+            graph.nodes[node].update(x=node, y=0)
+        for i, edge in enumerate(graph.edges):
+            graph.edges[edge]["length"] = 2 ** i
+        order = local_order(graph, (4, 0), seed=3)
+        self.assertEqual(order, [(3, 4), (2, 3), (1, 2), (0, 1)])
+
+        qs = [0, 0.1, 0.3, 0.4, 0.5, 0.75, 1]
+        local = curve(graph, order, qs)
+        random = curve(graph, random_order(graph, seed=3), qs)
+        self.assertEqual([row["removed_edges"] for row in local], [0, 0, 1, 1, 2, 3, 4])
+        self.assertEqual(
+            [(row["removed_edges"], row["q"]) for row in local],
+            [(row["removed_edges"], row["q"]) for row in random],
+        )
+        self.assertEqual(
+            [row["removed_length_fraction"] for row in local],
+            [length / 15 for length in [0, 0, 8, 8, 12, 14, 15]],
+        )
+
+
+class LocalGeometryTests(unittest.TestCase):
+    def setUp(self):
+        try:
+            from shapely import geometry
+        except ModuleNotFoundError as exc:
+            if exc.name != "shapely":
+                raise
+            self.skipTest("Shapely is available with the optional geo dependencies")
+        self.geometry = geometry
+
+    def test_seeded_centers_stay_inside_concave_polygon_and_out_of_hole(self):
+        polygon = self.geometry.Polygon(
+            [(0, 0), (8, 0), (8, 4), (4, 4), (4, 8), (0, 8)],
+            holes=[[(1, 1), (3, 1), (3, 3), (1, 3)]],
+        )
+        centers = [sample_local_center(polygon, seed) for seed in range(64)]
+        self.assertEqual(centers, [sample_local_center(polygon, seed) for seed in range(64)])
+        self.assertEqual(len(set(centers)), 64)
+        for center in centers:
+            self.assertTrue(polygon.contains(self.geometry.Point(center)))
+
+    def test_multipolygon_sampling_respects_component_area(self):
+        small = self.geometry.box(0, 0, 1, 1)
+        large = self.geometry.box(2, 0, 5, 1)
+        polygon = self.geometry.MultiPolygon([small, large])
+        points = [self.geometry.Point(sample_local_center(polygon, seed)) for seed in range(400)]
+        self.assertTrue(all(polygon.contains(point) for point in points))
+        fraction_in_small = sum(small.contains(point) for point in points) / len(points)
+        self.assertAlmostEqual(fraction_in_small, 0.25, delta=0.06)
+
+    def test_center_sampling_rejects_unsuitable_geometries(self):
+        for geometry in [
+            self.geometry.Polygon(),
+            self.geometry.Polygon([(0, 0), (2, 2), (0, 2), (2, 0)]),
+            self.geometry.LineString([(0, 0), (1, 1)]),
+        ]:
+            with self.subTest(geometry=geometry.wkt), self.assertRaises(ValueError):
+                sample_local_center(geometry, seed=0)
+
+    def test_center_sampling_rejects_boundary_points(self):
+        from unittest.mock import patch
+
+        polygon = self.geometry.box(0, 0, 4, 4)
+        with patch("road_percolation.simulation.Random") as rng:
+            rng.return_value.uniform.side_effect = [0, 2, 2, 4, 2, 2]
+            self.assertEqual(sample_local_center(polygon, seed=0), (2, 2))
+
+    def test_local_order_uses_half_of_line_length_and_node_midpoint(self):
+        graph = nx.MultiGraph()
+        graph.add_nodes_from([
+            (0, {"x": 0, "y": 0}), (1, {"x": 4, "y": 0}),
+            (2, {"x": 7, "y": 0}), (3, {"x": 15, "y": 0}),
+        ])
+        graph.add_edge(0, 1, key="bend", geometry=self.geometry.LineString(
+            [(0, 0), (0, 10), (4, 10), (4, 0)],
+        ))
+        graph.add_edge(0, 1, key="straight")
+        graph.add_edge(2, 3, key="far")
+        bend, straight, far = (0, 1, "bend"), (0, 1, "straight"), (2, 3, "far")
+
+        self.assertEqual(local_order(graph, (2, 0), seed=0), [straight, far, bend])
+        self.assertEqual(local_order(graph, (2, 10), seed=0), [bend, straight, far])
 
 
 class SimulationTests(unittest.TestCase):
