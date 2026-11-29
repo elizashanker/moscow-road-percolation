@@ -4,20 +4,20 @@ import argparse
 import csv
 from datetime import datetime, timezone
 from decimal import Decimal
+from fractions import Fraction
 import hashlib
 from importlib.metadata import version
 import json
-from math import floor, isfinite
+from math import floor
 from pathlib import Path
 from random import Random
-import resource
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from time import perf_counter
 import tomllib
 
-from road_percolation.simulation import curve, edge_ids, local_order, random_order
+from road_percolation.simulation import curve, local_order, random_order, sample_local_center
 
 
 def sha256(path):
@@ -31,6 +31,15 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
+def peak_rss_bytes():
+    try:
+        import resource
+    except ImportError:
+        return None
+    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return rss if sys.platform == "darwin" else rss * 1024
+
+
 def fraction_grid(step):
     step = Decimal(str(step))
     if not step.is_finite() or not 0 < step <= 1:
@@ -40,57 +49,59 @@ def fraction_grid(step):
 
 def load_snapshot(data, district):
     import geopandas as gpd
-    import osmnx as ox
-    from pyproj import CRS
+    from road_percolation.baseline import analyze_connectivity, validate_map_data
+    from road_percolation.road_graphml import load_road_graphml
 
     slug = district["slug"]
     graph_path = data / "processed" / f"{slug}.graphml"
     boundary_path = data / "raw" / f"{slug}.geojson"
     metadata_path = data / "processed" / f"{slug}_metadata.json"
+    missing = [str(path) for path in (graph_path, boundary_path, metadata_path) if not path.is_file()]
+    if missing:
+        raise FileNotFoundError(f"{slug}: missing T04/T05 snapshots: {', '.join(missing)}")
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
     graph_hash = sha256(graph_path)
-    if metadata["district"]["slug"] != slug or graph_hash != metadata["graph_sha256"]:
-        raise ValueError(f"{slug}: snapshot metadata does not match the graph")
+    boundary_hash = sha256(boundary_path)
+    if (
+        metadata["district"]["slug"] != slug
+        or graph_hash != metadata["graphs"]["main"]["sha256"]
+        or boundary_hash != metadata["boundary"]["sha256"]
+    ):
+        raise ValueError(f"{slug}: snapshot metadata does not match the MAIN graph or boundary")
 
-    graph = ox.load_graphml(graph_path)
-    crs = CRS.from_user_input(graph.graph["crs"])
-    if not crs.is_projected or any(axis.unit_conversion_factor != 1 for axis in crs.axis_info):
-        raise ValueError(f"{slug}: graph must use a projected CRS in metres")
-    lengths = [graph.get_edge_data(*edge)["length"] for edge in edge_ids(graph)]
-    if not lengths or any(not isfinite(length) or length < 0 for length in lengths) or sum(lengths) <= 0:
+    graph = load_road_graphml(graph_path)
+    metrics, _ = analyze_connectivity(graph)
+    validate_map_data(graph)
+    total_length = metrics["total_length_m"]
+    if total_length <= 0:
         raise ValueError(f"{slug}: invalid road lengths")
 
+    crs = graph.graph["crs"]
     boundary = gpd.read_file(boundary_path).to_crs(crs)
     polygon = boundary.geometry.union_all()
     if polygon.geom_type not in {"Polygon", "MultiPolygon"} or not polygon.is_valid or polygon.area <= 0:
         raise ValueError(f"{slug}: expected a valid district polygon")
     return graph, polygon, {
         "graph": graph_path.name,
+        "graph_variant": "MAIN",
         "graph_sha256": graph_hash,
         "boundary": boundary_path.name,
-        "boundary_sha256": sha256(boundary_path),
+        "boundary_sha256": boundary_hash,
         "metadata_sha256": sha256(metadata_path),
-        "metadata": metadata,
+        "boundary_source": metadata["boundary"],
+        "download": {key: metadata["download"][key] for key in ("retrieved_at_utc", "endpoint", "requests")},
+        "preparation_versions": metadata["versions"],
         "nodes": len(graph),
         "edges": graph.number_of_edges(),
-        "total_length_m": sum(lengths),
-        "crs": crs.to_string(),
+        "total_length_m": total_length,
+        "component_sizes": metrics["component_sizes"],
+        "crs": crs,
     }
-
-
-def sample_center(polygon, rng):
-    from shapely.geometry import Point
-
-    west, south, east, north = polygon.bounds
-    while True:
-        x, y = rng.uniform(west, east), rng.uniform(south, north)
-        if polygon.contains(Point(x, y)):
-            return x, y
 
 
 def verify_curve(rows, graph):
     m0 = graph.number_of_edges()
-    if any(row["removed_edges"] != floor(row["q_requested"] * m0 + 1e-10) for row in rows):
+    if any(row["removed_edges"] != floor(Fraction(str(row["q_requested"])) * m0) for row in rows):
         raise ValueError("Closure counts do not match the requested q grid")
     if any(
         after["s1"] > before["s1"] or after["removed_length_m"] < before["removed_length_m"]
@@ -108,12 +119,7 @@ def plot_pilot(path, graph, polygon, order, rows, center, name):
     from matplotlib.collections import LineCollection
     from matplotlib.lines import Line2D
 
-    lines = []
-    for edge in order:
-        geometry = graph.get_edge_data(*edge).get("geometry")
-        lines.append(list(geometry.coords) if geometry is not None else [
-            (graph.nodes[node]["x"], graph.nodes[node]["y"]) for node in edge[:2]
-        ])
+    lines = [list(graph.get_edge_data(*edge)["geometry"].coords) for edge in order]
     geometries = polygon.geoms if polygon.geom_type == "MultiPolygon" else [polygon]
     fig, axes = plt.subplots(1, 3, figsize=(12, 4), layout="constrained")
     for ax, row in zip(axes, (rows[2], rows[5], rows[8])):
@@ -192,7 +198,7 @@ def run(config_path, data, reports, pilot):
                 for run_id in range(1, repetitions + 1):
                     start = perf_counter()
                     seed = master.getrandbits(64)
-                    center = sample_center(polygon, Random(seed)) if scenario == "local" else (None, None)
+                    center = sample_local_center(polygon, seed) if scenario == "local" else (None, None)
                     order = local_order(graph, center, seed) if scenario == "local" else random_order(graph, seed)
                     rows = curve(graph, order, qs)
                     verify_curve(rows, graph)
@@ -212,8 +218,7 @@ def run(config_path, data, reports, pilot):
                     "seconds_per_repetition": timings,
                 }
                 print(f"{slug}/{scenario}: {len(records)} rows in {sum(timings):.2f} s")
-        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-        manifest["peak_rss_bytes"] = rss if sys.platform == "darwin" else rss * 1024
+        manifest["peak_rss_bytes"] = peak_rss_bytes()
         manifest["finished_at_utc"] = datetime.now(timezone.utc).isoformat()
         manifest_file = staging / ("pilot_manifest.json" if pilot else "run_manifest.json")
         manifest_file.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -231,7 +236,10 @@ def main():
     parser.add_argument("--reports-dir", type=Path, default=Path("reports"))
     parser.add_argument("--pilot", action="store_true")
     args = parser.parse_args()
-    run(args.config, args.data_dir, args.reports_dir, args.pilot)
+    try:
+        run(args.config, args.data_dir, args.reports_dir, args.pilot)
+    except (KeyError, OSError, ValueError) as error:
+        parser.exit(1, f"{error}\n")
 
 
 if __name__ == "__main__":

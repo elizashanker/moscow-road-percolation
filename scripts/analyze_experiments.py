@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from fractions import Fraction
 import json
 from math import floor, isclose, isfinite
 from pathlib import Path
@@ -17,7 +18,7 @@ def read_runs(path, slug, scenario, manifest):
     qs = manifest["q_requested"]
     repetitions = manifest["repetitions"]
     m0 = manifest["districts"][slug]["edges"]
-    count_by_q = {q: floor(q * m0 + 1e-10) for q in qs}
+    count_by_q = {q: floor(Fraction(str(q)) * m0) for q in qs}
     if sha256(path) != manifest["tables"][path.name]["sha256"]:
         raise ValueError(f"{path}: checksum differs from run manifest")
     trajectories = {}

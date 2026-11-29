@@ -103,7 +103,7 @@ python scripts/build_baseline.py --config configs/experiment.toml
 
 [Исходная связность и контрольные значения](docs/baseline-notes.md)
 
-С проверенными снимками в `data/raw/` и `data/processed/` запустите пилот, основной расчёт и анализ:
+С проверенными границами T04 в `data/raw/`, графами MAIN и метаданными T05 в `data/processed/` запустите пилот, основной расчёт и анализ:
 
 ```bash
 python scripts/run_experiments.py --pilot
