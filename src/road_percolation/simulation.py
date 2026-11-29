@@ -21,11 +21,32 @@ def random_order(graph, seed):
     return edges
 
 
+def sample_local_center(polygon, seed):
+    """Sample strictly inside a Polygon or MultiPolygon already projected to metres."""
+    from shapely import contains_xy
+
+    if (
+        polygon.geom_type not in {"Polygon", "MultiPolygon"}
+        or not polygon.is_valid
+        or polygon.is_empty
+        or not isfinite(polygon.area)
+        or polygon.area <= 0
+    ):
+        raise ValueError("Expected a valid nonempty polygon with positive area")
+    min_x, min_y, max_x, max_y = polygon.bounds
+    rng = Random(seed)
+    while True:
+        x = rng.uniform(min_x, max_x)
+        y = rng.uniform(min_y, max_y)
+        if contains_xy(polygon, x, y):
+            return x, y
+
+
 def local_order(graph, center, seed):
     """Order by metric midpoint distance, breaking ties using the given seed.
 
-    Coordinates must already use a metric CRS. This function orders edges;
-    the experiment runner must sample centers uniformly inside the polygon.
+    The graph and center must already share a metric CRS.
+    Use sample_local_center to choose a center within a district polygon.
     """
     edges = random_order(graph, seed)
     cx, cy = center
