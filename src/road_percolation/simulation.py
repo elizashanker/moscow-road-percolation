@@ -1,5 +1,6 @@
 """Metrics preserve the initial node set and account for multigraph keys."""
 
+from fractions import Fraction
 from math import floor, isclose, isfinite
 from random import Random
 
@@ -20,11 +21,32 @@ def random_order(graph, seed):
     return edges
 
 
+def sample_local_center(polygon, seed):
+    """Sample strictly inside a Polygon or MultiPolygon already projected to metres."""
+    from shapely import contains_xy
+
+    if (
+        polygon.geom_type not in {"Polygon", "MultiPolygon"}
+        or not polygon.is_valid
+        or polygon.is_empty
+        or not isfinite(polygon.area)
+        or polygon.area <= 0
+    ):
+        raise ValueError("Expected a valid nonempty polygon with positive area")
+    min_x, min_y, max_x, max_y = polygon.bounds
+    rng = Random(seed)
+    while True:
+        x = rng.uniform(min_x, max_x)
+        y = rng.uniform(min_y, max_y)
+        if contains_xy(polygon, x, y):
+            return x, y
+
+
 def local_order(graph, center, seed):
     """Order by metric midpoint distance, breaking ties using the given seed.
 
-    Coordinates must already use a metric CRS. This function orders edges;
-    the experiment runner must sample centers uniformly inside the polygon.
+    The graph and center must already share a metric CRS.
+    Use sample_local_center to choose a center within a district polygon.
     """
     edges = random_order(graph, seed)
     cx, cy = center
@@ -45,7 +67,7 @@ def local_order(graph, center, seed):
 
 
 def curve(graph, order, fractions):
-    """Evaluate a nested closure sequence without changing the input graph."""
+    """Evaluate nested closures on a copy, treating float fractions as decimals."""
     edges = edge_ids(graph)
     n0, m0 = len(graph), len(edges)
     if not n0 or not m0:
@@ -67,7 +89,7 @@ def curve(graph, order, fractions):
     removed, removed_length = 0, 0.0
     rows = []
     for requested in qs:
-        count = min(m0, floor(requested * m0 + 1e-10))
+        count = floor(Fraction(str(requested)) * m0)
         while removed < count:
             edge = order[removed]
             current.remove_edge(*edge)
