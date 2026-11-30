@@ -1,0 +1,215 @@
+{
+  "mode": "pilot",
+  "started_at_utc": "2026-11-29T21:09:31.841301+00:00",
+  "config": {
+    "project": {
+      "title": "Перколяция дорожной сети районов Москвы",
+      "internal_target": "2026-11-27",
+      "reserve_end": "2026-11-29",
+      "submission": "2026-12-16",
+      "defense": "2026-12-17"
+    },
+    "experiment": {
+      "repetitions": 100,
+      "master_seed": 20261118,
+      "q_step": 0.02,
+      "scenarios": [
+        "random",
+        "local"
+      ],
+      "retain_all_nodes": true,
+      "directed": false,
+      "threshold": "maximum_mean_second_component"
+    },
+    "local_closure": {
+      "center_sampling": "uniform_within_district_polygon",
+      "edge_distance": "projected_edge_midpoint_to_center",
+      "tie_break": "seeded_random"
+    },
+    "districts": [
+      {
+        "slug": "khamovniki",
+        "name": "Хамовники",
+        "osm_query": "район Хамовники, Москва, Россия",
+        "status": "selected_boundary_to_verify"
+      },
+      {
+        "slug": "basmanny",
+        "name": "Басманный",
+        "osm_query": "Басманный район, Москва, Россия",
+        "status": "selected_boundary_to_verify"
+      }
+    ]
+  },
+  "config_sha256": "6288345f8af3d5c393557c1ac90b680a3695470c9905c4795c1f473047afe560",
+  "source_sha256": {
+    "runner": "71cfcace60909c2456924f57ac1a1579e78659aafc836dd2f5b93d7fd2ec4180",
+    "simulation": "f8b72139ea724405c576100aa253eaacb74b53afc63a60d997a04098b12abd58"
+  },
+  "git_commit": "e14ca442569c8b20eea7621a559b62a22be3b81c",
+  "versions": {
+    "networkx": "3.7",
+    "osmnx": "2.2.0",
+    "geopandas": "1.2.0",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "repetitions": 5,
+  "q_requested": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "districts": {
+    "khamovniki": {
+      "graph": "khamovniki.graphml",
+      "graph_variant": "MAIN",
+      "graph_sha256": "0bfc1d2e2c5cb77b05529d1045487c2eafcc8f79192be5ce3881d1f5fba9caab",
+      "boundary": "khamovniki.geojson",
+      "boundary_sha256": "58432bb44eb9af41847efc2b1e6220492b68e3a35eee3ace938bad685178347c",
+      "metadata_sha256": "21eadcb74a8d11102d14c09b80dffb5f66bf41911908c02aa08353f1318455d8",
+      "boundary_source": {
+        "osm_id": 1255987,
+        "osm_type": "relation",
+        "name": "район Хамовники",
+        "sha256": "58432bb44eb9af41847efc2b1e6220492b68e3a35eee3ace938bad685178347c",
+        "crs": "EPSG:4326",
+        "retrieved_at_utc": "2026-11-28T20:17:45+00:00",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=%D1%80%D0%B0%D0%B9%D0%BE%D0%BD+%D0%A5%D0%B0%D0%BC%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA%D0%B8%2C+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C+%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F&format=json&polygon_geojson=1&dedupe=0&limit=50&addressdetails=1&extratags=1&accept-language=ru",
+        "path": "data/raw/khamovniki.geojson"
+      },
+      "download": {
+        "retrieved_at_utc": "2026-11-29T21:07:16.823724+00:00",
+        "endpoint": "https://overpass-api.de/api/interpreter",
+        "requests": [
+          {
+            "query": "[out:json][timeout:60];(way[\"highway\"][\"area\"!~\"yes\"][\"access\"!~\"private\"][\"highway\"!~\"abandoned|bridleway|bus_guideway|construction|corridor|cycleway|elevator|escalator|footway|no|path|pedestrian|planned|platform|proposed|raceway|razed|rest_area|service|services|steps|track\"][\"motor_vehicle\"!~\"no\"][\"motorcar\"!~\"no\"][\"service\"!~\"alley|driveway|emergency_access|parking|parking_aisle|private\"](poly:'55.705484 37.523892 55.755065 37.523882 55.755505 37.523920 55.755941 37.524035 55.756369 37.524224 55.756783 37.524488 55.757182 37.524821 55.757560 37.525223 55.757914 37.525688 55.758241 37.526213 55.758537 37.526792 55.758799 37.527419 55.759026 37.528089 55.759215 37.528795 55.759363 37.529531 55.759471 37.530289 55.759536 37.531062 55.759557 37.531843 55.759558 37.621587 55.759536 37.622368 55.759471 37.623141 55.759363 37.623899 55.759215 37.624634 55.759026 37.625341 55.758799 37.626011 55.758537 37.626638 55.758241 37.627217 55.757914 37.627742 55.757560 37.628207 55.757182 37.628609 55.756784 37.628942 55.756369 37.629206 55.755941 37.629395 55.755505 37.629510 55.755065 37.629548 55.705484 37.629538 55.705044 37.629499 55.704607 37.629385 55.704180 37.629195 55.703764 37.628931 55.703366 37.628597 55.702988 37.628196 55.702633 37.627730 55.702307 37.627205 55.702011 37.626627 55.701748 37.625999 55.701522 37.625329 55.701333 37.624623 55.701185 37.623887 55.701078 37.623130 55.701013 37.622357 55.700992 37.621577 55.700992 37.531853 55.701014 37.531073 55.701078 37.530300 55.701185 37.529543 55.701333 37.528807 55.701522 37.528101 55.701748 37.527431 55.702011 37.526803 55.702307 37.526224 55.702633 37.525700 55.702988 37.525234 55.703366 37.524833 55.703764 37.524498 55.704180 37.524235 55.704607 37.524045 55.705044 37.523930 55.705484 37.523892');>;);out;",
+            "osm_base_timestamp_utc": "2026-11-29T21:06:17Z",
+            "response_sha256": "b1170bbe22e976ba0dbd3326c88f06a8ba23cf84c1a31f32db888b56aa5637d1"
+          }
+        ]
+      },
+      "preparation_versions": {
+        "python": "3.12.14",
+        "osmnx": "2.2.0",
+        "networkx": "3.7",
+        "geopandas": "1.2.0",
+        "shapely": "2.2.0",
+        "pyproj": "3.8.0"
+      },
+      "nodes": 605,
+      "edges": 926,
+      "total_length_m": 114239.29109775864,
+      "component_sizes": [
+        603,
+        2
+      ],
+      "crs": "EPSG:32637"
+    },
+    "basmanny": {
+      "graph": "basmanny.graphml",
+      "graph_variant": "MAIN",
+      "graph_sha256": "28b6107f270b2cc1ff87528bc192f872892e3fae725d19ccf5513c0bc280e6e7",
+      "boundary": "basmanny.geojson",
+      "boundary_sha256": "7076a1af1711e4d3be049c6a14831f8bcb0ee2f20350abd629d6395ea0783a85",
+      "metadata_sha256": "67183d2f003fcfa927976d6e65413e4df6acaf8d5881914f763347c470695e29",
+      "boundary_source": {
+        "osm_id": 2162195,
+        "osm_type": "relation",
+        "name": "Басманный район",
+        "sha256": "7076a1af1711e4d3be049c6a14831f8bcb0ee2f20350abd629d6395ea0783a85",
+        "crs": "EPSG:4326",
+        "retrieved_at_utc": "2026-11-28T20:17:47+00:00",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=%D0%91%D0%B0%D1%81%D0%BC%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9+%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%2C+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C+%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F&format=json&polygon_geojson=1&dedupe=0&limit=50&addressdetails=1&extratags=1&accept-language=ru",
+        "path": "data/raw/basmanny.geojson"
+      },
+      "download": {
+        "retrieved_at_utc": "2026-11-29T21:08:59.868881+00:00",
+        "endpoint": "https://overpass-api.de/api/interpreter",
+        "requests": [
+          {
+            "query": "[out:json][timeout:60];(way[\"highway\"][\"area\"!~\"yes\"][\"access\"!~\"private\"][\"highway\"!~\"abandoned|bridleway|bus_guideway|construction|corridor|cycleway|elevator|escalator|footway|no|path|pedestrian|planned|platform|proposed|raceway|razed|rest_area|service|services|steps|track\"][\"motor_vehicle\"!~\"no\"][\"motorcar\"!~\"no\"][\"service\"!~\"alley|driveway|emergency_access|parking|parking_aisle|private\"](poly:'55.745703 37.611010 55.786800 37.611002 55.787240 37.611040 55.787676 37.611154 55.788103 37.611344 55.788518 37.611608 55.788917 37.611942 55.789295 37.612344 55.789649 37.612809 55.789975 37.613334 55.790271 37.613913 55.790534 37.614541 55.790761 37.615212 55.790949 37.615919 55.791098 37.616655 55.791205 37.617413 55.791270 37.618187 55.791292 37.618968 55.791292 37.722438 55.791270 37.723219 55.791206 37.723992 55.791098 37.724751 55.790949 37.725487 55.790761 37.726194 55.790534 37.726864 55.790271 37.727492 55.789975 37.728072 55.789649 37.728597 55.789295 37.729062 55.788917 37.729464 55.788518 37.729798 55.788103 37.730061 55.787676 37.730251 55.787240 37.730366 55.786800 37.730404 55.745703 37.730396 55.745262 37.730357 55.744826 37.730242 55.744398 37.730052 55.743983 37.729789 55.743584 37.729454 55.743206 37.729052 55.742852 37.728586 55.742525 37.728061 55.742229 37.727481 55.741966 37.726853 55.741740 37.726182 55.741552 37.725475 55.741403 37.724739 55.741296 37.723980 55.741232 37.723207 55.741211 37.722426 55.741211 37.618980 55.741232 37.618199 55.741296 37.617426 55.741403 37.616667 55.741552 37.615931 55.741740 37.615224 55.741967 37.614553 55.742229 37.613925 55.742525 37.613345 55.742852 37.612820 55.743206 37.612354 55.743584 37.611952 55.743983 37.611617 55.744398 37.611354 55.744826 37.611163 55.745262 37.611048 55.745703 37.611010');>;);out;",
+            "osm_base_timestamp_utc": "2026-11-29T21:07:19Z",
+            "response_sha256": "e107f8b0450ef0a8e66c5f4e36f031b47c0a8e2c86e6a127836dc11720d2585b"
+          }
+        ]
+      },
+      "preparation_versions": {
+        "python": "3.12.14",
+        "osmnx": "2.2.0",
+        "networkx": "3.7",
+        "geopandas": "1.2.0",
+        "shapely": "2.2.0",
+        "pyproj": "3.8.0"
+      },
+      "nodes": 789,
+      "edges": 1213,
+      "total_length_m": 89210.65896935725,
+      "component_sizes": [
+        704,
+        83,
+        2
+      ],
+      "crs": "EPSG:32637"
+    }
+  },
+  "tables": {
+    "pilot_khamovniki_random.csv": {
+      "sha256": "c5a32700de7b45332b0a09925f5637a3d6db2b41471c4393bc18effdf925948f",
+      "rows": 55,
+      "seconds_per_repetition": [
+        0.006683063998934813,
+        0.006281273999775294,
+        0.006175534999783849,
+        0.0062263910003821366,
+        0.0062953349988674745
+      ]
+    },
+    "pilot_khamovniki_local.csv": {
+      "sha256": "258f5841e91d52f4635b8b85b7a1d4fcc064ff92b8e9f1b7aa5f8857333cbf5a",
+      "rows": 55,
+      "seconds_per_repetition": [
+        0.00861893500041333,
+        0.011484165999718243,
+        0.008041643999604275,
+        0.007487746002880158,
+        0.007238403999508591
+      ]
+    },
+    "pilot_basmanny_random.csv": {
+      "sha256": "3acb68d4d720905aa377ecfb468386db8096d3e2888f54240defc13f0d97f5a4",
+      "rows": 55,
+      "seconds_per_repetition": [
+        0.053682043999288,
+        0.007999170000402955,
+        0.007864799998060334,
+        0.007811979998223251,
+        0.007844048999686493
+      ]
+    },
+    "pilot_basmanny_local.csv": {
+      "sha256": "4772295ffd33b8b22f04324a0be1b17f9ef3e8967b4098f2dccba96b01ef23fe",
+      "rows": 55,
+      "seconds_per_repetition": [
+        0.009379471001011552,
+        0.012802724999346538,
+        0.009383188000356313,
+        0.009111940998991486,
+        0.008936901002016384
+      ]
+    }
+  },
+  "peak_rss_bytes": 192368640,
+  "finished_at_utc": "2026-11-29T21:09:32.864889+00:00"
+}
