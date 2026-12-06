@@ -1,0 +1,5 @@
+[boundary_check]
+status = "proposed"
+buffer_m = 500
+crs = "EPSG:32637"
+reference_variant = "MAIN"
