@@ -1,5 +1,7 @@
 [boundary_check]
-status = "proposed"
+status = "computed_working_choice"
 buffer_m = 500
 crs = "EPSG:32637"
 reference_variant = "MAIN"
+source_snapshot = "T13_2026-12-14"
+boundary_return_control = true
