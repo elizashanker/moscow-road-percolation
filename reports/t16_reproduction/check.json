@@ -1,0 +1,68 @@
+{
+  "scope": "Published T13 main series, OSM 2026-12-14; not the missing November pilot",
+  "source_commit": "ce92155ad0dc2268918fefee1817f1b8eadc1d0e",
+  "independent_checkout": true,
+  "clean_before_and_after": true,
+  "operator": "Codex automated check; no independent participant run claimed",
+  "environment_isolation": "Separate detached checkout; reused installed Python environment on same computer",
+  "archive_sha256": "5a94bc61579ed46b5016ee0767c75a6330999938d37e5814d13085b151919467",
+  "reference_manifest_sha256": "6f0de576aa488ac25185c015f33eda95e85d2bc4594f2e0476b69ae820f69336",
+  "repetitions_per_case": 100,
+  "cases": 4,
+  "total_rows": 20400,
+  "elapsed_seconds": 6.616,
+  "active_environment": {
+    "python": "3.13.7",
+    "versions": {
+      "networkx": "3.7",
+      "osmnx": "2.2.0",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "numpy": "2.5.5",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "reference_versions": {
+    "networkx": "3.7",
+    "osmnx": "2.2.0",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "versions_match": true,
+  "python_matches_reference": true,
+  "tables": [
+    {
+      "file": "runs_khamovniki_random.csv",
+      "rows": 5100,
+      "reference_sha256": "fa8b56502eebd37dc65a157cac5c141513e2d47b4a1a0c5fa170ec5c1b88c7a1",
+      "rerun_sha256": "fa8b56502eebd37dc65a157cac5c141513e2d47b4a1a0c5fa170ec5c1b88c7a1",
+      "byte_identical": true
+    },
+    {
+      "file": "runs_khamovniki_local.csv",
+      "rows": 5100,
+      "reference_sha256": "facd5befbf83b16656050604baed2314e4dfd38819a6c7a62ed9d617d7d83562",
+      "rerun_sha256": "facd5befbf83b16656050604baed2314e4dfd38819a6c7a62ed9d617d7d83562",
+      "byte_identical": true
+    },
+    {
+      "file": "runs_basmanny_random.csv",
+      "rows": 5100,
+      "reference_sha256": "a2f45d8544b153a34384c49930a18f4c14ba543a73b1319048eb60501d985f18",
+      "rerun_sha256": "a2f45d8544b153a34384c49930a18f4c14ba543a73b1319048eb60501d985f18",
+      "byte_identical": true
+    },
+    {
+      "file": "runs_basmanny_local.csv",
+      "rows": 5100,
+      "reference_sha256": "4cbcac3d5bfc8d955d7327243c02d15f857128d4d69500af4917b5e631e55f51",
+      "rerun_sha256": "4cbcac3d5bfc8d955d7327243c02d15f857128d4d69500af4917b5e631e55f51",
+      "byte_identical": true
+    }
+  ],
+  "validation_stdout": "SHA-256 входных файлов и исходного кода совпали.\nruns_khamovniki_random.csv: побайтовое совпадение\nruns_khamovniki_local.csv: побайтовое совпадение\nruns_basmanny_random.csv: побайтовое совпадение\nruns_basmanny_local.csv: побайтовое совпадение"
+}
