@@ -13,7 +13,7 @@ from osmnx import _overpass
 import requests
 
 
-def download_area(area, directory):
+def download_area(area, directory, network_type="drive"):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     nodes, ways, requests_log = {}, {}, []
@@ -21,7 +21,7 @@ def download_area(area, directory):
     session.headers["User-Agent"] = (
         "MoscowRoadPercolation-UniversityResearch/1.0 (+https://github.com/elizashanker/moscow-road-percolation)"
     )
-    network_filter = _overpass._get_network_filter("drive")
+    network_filter = _overpass._get_network_filter(network_type)
     if re.sub(r'\["highway"\]|\["[^\"]+"!~"[^\"]*"\]', "", network_filter):
         raise ValueError("Изменился формат drive-фильтра OSMnx; проверьте его обработку")
     exclusions = re.findall(r'\["([^\"]+)"!~"([^\"]*)"\]', network_filter)
@@ -96,15 +96,15 @@ def download_area(area, directory):
         document.append(nodes[node_id])
     for way_id in sorted(ways, key=int):
         document.append(ways[way_id])
-    stitched = directory / "drive.osm"
+    stitched = directory / f"{network_type}.osm"
     ET.ElementTree(document).write(stitched, encoding="utf-8", xml_declaration=True)
-    graph = ox.graph_from_xml(stitched, simplify=False, retain_all=True, bidirectional=False)
+    graph = ox.graph_from_xml(stitched, simplify=False, retain_all=True, bidirectional=network_type == "walk")
     graph = ox.truncate.truncate_graph_polygon(graph, area, truncate_by_edge=False)
     return graph, dict(
         retrieved_at_utc=datetime.now(timezone.utc).isoformat(),
         endpoint="https://api.openstreetmap.org/api/0.6/map", requests=requests_log,
         acquisition_area=dict(scope="expanded_rectangle", margin_m=500, bounds=list(area.bounds), crs="EPSG:4326"),
-        parameters=dict(network_type="drive", drive_filter=network_filter, simplify=False, retain_all=True,
+        parameters=dict(network_type=network_type, drive_filter=network_filter, simplify=False, retain_all=True,
                         truncate_by_edge=False, transport="OSM Map API tiled XML", remove_rings=False),
         stitched_xml_sha256=sha256(stitched.read_bytes()).hexdigest(),
     )
