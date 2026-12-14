@@ -23,6 +23,10 @@ def main():
     raw.mkdir(parents=True, exist_ok=True)
     cache.mkdir(parents=True, exist_ok=True)
     config = tomllib.loads(args.config.read_text(encoding="utf-8"))
+    expected = EXPECTED | {
+        district["slug"]: (district["osm_id"], district["osm_name"], "")
+        for district in config["districts"] if district["slug"] not in EXPECTED
+    }
     specs = {}
     with requests.Session() as session:
         session.headers["User-Agent"] = (
@@ -31,12 +35,12 @@ def main():
         for district in config["districts"]:
             slug = district["slug"]
             cached = read_or_fetch(session, cache, district)
-            content, _ = make_snapshot(cached, slug)
+            content, _ = make_snapshot(cached, slug, expected)
             path = raw / f"{slug}.geojson"
             if path.exists() and path.read_bytes() != content:
                 raise FileExistsError(f"Другой снимок границы уже существует: {path}")
             path.write_bytes(content)
-            specs[slug] = (*EXPECTED[slug][:2], sha256(content).hexdigest())
+            specs[slug] = (*expected[slug][:2], sha256(content).hexdigest())
             print(f"Граница {slug}: {specs[slug][2]}", flush=True)
     (root / "boundary_hashes.json").write_text(
         json.dumps(specs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
