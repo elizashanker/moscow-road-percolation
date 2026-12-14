@@ -19,3 +19,8 @@ reports/figures/*.html
 *.log
 .ipynb_checkpoints/
 cache/
+reports/t13_snapshot/data/
+reports/t13_snapshot/boundary_responses/
+reports/t13_snapshot/map_api_responses/
+reports/t13_snapshot/overpass_responses/
+reports/t13_snapshot/tables/runs_*.csv

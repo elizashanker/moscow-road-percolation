@@ -248,7 +248,7 @@ def _validate_configuration(districts):
             raise ValueError(error_text)
 
 
-def _preflight(root, districts):
+def _preflight(root, districts, boundary_specs=None):
     _validate_configuration(districts)
     # Проверяем оба района, даже если в конфигурации выбран один.
     paths_by_slug = {slug: output_paths(root, slug) for slug in BOUNDARIES}
@@ -263,7 +263,7 @@ def _preflight(root, districts):
     boundaries = {}
     for district in districts:
         slug = district["slug"]
-        expected = BOUNDARIES[slug]
+        expected = (boundary_specs or BOUNDARIES)[slug]
         if not isinstance(expected, tuple) or len(expected) != 3:
             raise ValueError(f"Для {slug} нужны OSM ID, название и SHA-256 границы")
         osm_id, name, digest = expected
@@ -279,8 +279,8 @@ def _preflight(root, districts):
     return paths_by_slug, boundaries
 
 
-def build_snapshots(root, districts):
-    paths_by_slug, boundaries = _preflight(root, districts)
+def build_snapshots(root, districts, boundary_specs=None, downloader=None):
+    paths_by_slug, boundaries = _preflight(root, districts, boundary_specs)
     versions = {"python": platform.python_version()}
     versions.update({name: version(name) for name in ("osmnx", "networkx", "geopandas", "shapely", "pyproj")})
     (root / "data/processed").mkdir(parents=True, exist_ok=True)
@@ -291,7 +291,7 @@ def build_snapshots(root, districts):
             slug = district["slug"]
             paths = paths_by_slug[slug]
             polygon, boundary, area = boundaries[slug]
-            directed, download = download_directed(area)
+            directed, download = (downloader or download_directed)(area)
             stage_graph(directed, staging / paths["directed"].name)
             clipped, node_clipping = simplify_and_clip(
                 directed, polygon, boundary["crs"], ox.simplification.simplify_graph,
