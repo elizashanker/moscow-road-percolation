@@ -109,7 +109,13 @@ def to_undirected(graph):
     """Объединяем только однозначные встречные пары с той же геометрией и OSM ID."""
     groups = defaultdict(lambda: ([], []))
     for u, v, key, data in graph.edges(keys=True, data=True):
-        signature = _pair_signature(u, v, data)
+        candidate = data
+        # OSMnx не записывает geometry у неупрощенного двухточечного сегмента.
+        # Восстанавливаем только такой сегмент, не неизвестную сложную цепочку.
+        sources = data.get("source_edges", [(u, v, key)])
+        if data.get("geometry") is None and list(sources) == [(u, v, key)] and u != v:
+            candidate = dict(data, geometry=LineString([_node_xy(graph, u), _node_xy(graph, v)]))
+        signature = _pair_signature(u, v, candidate)
         if signature is not None:
             forward, reverse = groups[signature]
             direction = forward if u < v else reverse

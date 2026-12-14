@@ -1,0 +1,40 @@
+{
+  "created_at_utc": "2026-12-14T15:45:45.436267+00:00",
+  "snapshot": "T13_2026-12-14",
+  "python": "3.13.7",
+  "versions": {
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.11.2"
+  },
+  "archive_sha256": "24293a9dd376b53f66210bfdb79e4958d1b43dc8df3604272ee695cb369b785d",
+  "source_manifest_sha256": "6b81808752b91d78052c52b8eb0f1c57480a5694bdceb28492f3e7317145be79",
+  "config_sha256": "ac16c7341ff9c6ef4926ee4dc38918816c2a82b3612da45f8b8b52e269ec6115",
+  "buffer_m": 500,
+  "bootstrap_seed": 20261215,
+  "bootstrap_samples": 2000,
+  "bootstrap": "paired resampling of whole trajectories, same weights across models and q",
+  "denominator": "original MAIN nodes only, including initial isolates",
+  "closed_units": "same MAIN edges; all mapped raw segments deleted together; all other edges remain open",
+  "git_commit": "4a5fc0f59089d9387f355ac392f583f1208d7086",
+  "code_sha256": {
+    "scripts/run_boundary_check.py": "3a283ae75fe46d7b88bd3e2e368f410314c21646300d87be081a2daa5396ea3f",
+    "src/road_percolation/buffer_network.py": "d1967782f23288c44fc0f70886f5cafb28ab80c0908114e7b16e8b62ef7b3948",
+    "src/road_percolation/boundary.py": "22c2d54d767e107a2dad6204e94dfd0f70d7455cc5a30bbfc87f9b61fb09c668",
+    "src/road_percolation/simulation.py": "f8b72139ea724405c576100aa253eaacb74b53afc63a60d997a04098b12abd58"
+  },
+  "files": {
+    "basmanny_mapping.json": "aaa6bdf5450771b79e84be1a763fa120708f71334bd99d2051c66b8a32c55b35",
+    "boundary_curves.png": "45327ef0523eb99ad1815706a55c8d10d63bc7b63b7d72a849245804362a1721",
+    "boundary_gains.png": "649ae89e5d2175e6145add9f7c3ad73aa893ea69e291ab946f55e1c12549f716",
+    "boundary_sensitivity.csv": "d6f21da0b50fa19381cd4ccc71499f341da981ecb3feeb11c2e9b9bdddbb0088",
+    "detour_examples.json": "6a81a77256e1067ac1d379c40948846ecedd218561bd26386e49be898797dbc9",
+    "detour_examples.png": "c56b79f2ae0cd2eefdf9214c59b81236f9155891384fe1f26560dca5f1356d3b",
+    "khamovniki_mapping.json": "55ed335ae42270c892f6b642e8ab3355f7c5ae9b7cc358f46d42e6b6c8a38091",
+    "paired_gains.csv": "3fb4911dc0c2ba5c87ba1db3f4c8682eb4af2f7f35857d1c8a2813f7abac60ce",
+    "paired_runs.csv": "79adb098cfeec77b99f5e7307a0cf3ea1d51c883c1b850ed8fcdb1ca04d26ca5",
+    "thresholds.csv": "929fccb07706ee5fdea5e5dc9e17426ff9b4a28209dc388bdbc1f318c9ce4f03"
+  }
+}

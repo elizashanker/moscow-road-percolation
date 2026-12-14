@@ -1,0 +1,18 @@
+SHA-256 входных файлов и исходного кода совпали.
+runs_khamovniki_random.csv: побайтовое совпадение
+runs_khamovniki_local.csv: побайтовое совпадение
+runs_basmanny_random.csv: побайтовое совпадение
+runs_basmanny_local.csv: побайтовое совпадение
+SHA-256 входных файлов и исходного кода совпали.
+runs_arbat_random.csv: побайтовое совпадение
+runs_arbat_local.csv: побайтовое совпадение
+runs_maryino_random.csv: побайтовое совпадение
+runs_maryino_local.csv: побайтовое совпадение
+khamovniki/random: 5100 rows in 1.19 s
+khamovniki/local: 5100 rows in 1.18 s
+basmanny/random: 5100 rows in 1.51 s
+basmanny/local: 5100 rows in 1.50 s
+arbat/random: 5100 rows in 0.80 s
+arbat/local: 5100 rows in 0.79 s
+maryino/random: 5100 rows in 0.56 s
+maryino/local: 5100 rows in 0.58 s

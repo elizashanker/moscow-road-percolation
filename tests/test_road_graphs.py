@@ -80,8 +80,8 @@ class RoadGraphTests(unittest.TestCase):
              "forward": [(1, 2, 0), (1, 2, 1)], "reverse": [(2, 1, 0)]},
         ])
 
-    def test_geometry_must_be_present_and_reversed_to_pair(self):
-        for geometry in (None, self.line, LineString([(4, 0), (2, 1), (0, 0)])):
+    def test_explicit_geometry_must_be_reversed_to_pair(self):
+        for geometry in (self.line, LineString([(4, 0), (2, 1), (0, 0)])):
             with self.subTest(geometry=geometry):
                 self.graph.clear_edges()
                 self.add_edge(1, 2, 0, 10, self.line)
@@ -89,6 +89,22 @@ class RoadGraphTests(unittest.TestCase):
                 result, counts = to_undirected(self.graph)
                 self.assertEqual(result.number_of_edges(), 2)
                 self.assertEqual(counts["unmatched_directed_edges"], 2)
+
+    def test_missing_primitive_geometry_pairs_without_mutating_input(self):
+        self.graph.add_edge(1, 2, osmid=10, length=4)
+        self.graph.add_edge(2, 1, osmid=10, length=4)
+        result, counts = to_undirected(self.graph)
+        self.assertEqual(counts["merged_pairs"], 1)
+        self.assertEqual(result.number_of_edges(), 1)
+        self.assertEqual(len(result.edges[1, 2, 0]["source_edges"]), 2)
+        self.assertNotIn("geometry", self.graph.edges[1, 2, 0])
+
+    def test_missing_chain_geometry_does_not_guess_straight_path(self):
+        self.graph.add_edge(1, 2, osmid=10, source_edges=[(1, 3, 0), (3, 2, 0)])
+        self.graph.add_edge(2, 1, osmid=10, source_edges=[(2, 3, 0), (3, 1, 0)])
+        result, counts = to_undirected(self.graph)
+        self.assertEqual(counts["merged_pairs"], 0)
+        self.assertEqual(result.number_of_edges(), 2)
 
     def test_simplification_keeps_ring_parallel_roads_and_isolate(self):
         graph = self.make_graph([

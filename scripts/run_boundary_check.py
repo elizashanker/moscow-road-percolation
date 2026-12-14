@@ -91,8 +91,8 @@ def detour_example(main, all_edges, expanded, mapping, candidates, polygon):
     return None
 
 
-def calculate(snapshot, output, config_path):
-    archive = unpack_snapshot(snapshot)
+def calculate(snapshot, output, config_path, archive=Path("reports/t13_snapshot/inputs_and_runs.zip")):
+    archive = unpack_snapshot(snapshot, archive)
     config = tomllib.loads(config_path.read_text())["boundary_check"]
     if config["crs"] != "EPSG:32637" or config["reference_variant"] != "MAIN":
         raise ValueError("Для сравнения нужны метрическая CRS исходного MAIN и те же единицы закрытия")
