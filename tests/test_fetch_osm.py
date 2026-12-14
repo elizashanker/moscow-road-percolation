@@ -483,8 +483,8 @@ class FetchTests(unittest.TestCase):
         self.ring_response()
         directed, all_edges, main, preparation = self.read_ring_snapshot()
         self.assertEqual(directed.number_of_edges(), 6)
-        self.assert_triangle(all_edges, 2)
-        self.assert_triangle(main, 2)
+        self.assert_triangle(all_edges, 1)
+        self.assert_triangle(main, 1)
         self.assertEqual(preparation["removed_self_loops"], 0)
 
     def test_triangle_with_one_attachment_round_trip(self):
@@ -494,7 +494,7 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(directed.number_of_edges(), 8)
         for graph in (all_edges, main):
             self.assertEqual(set(graph), set(directed))
-            self.assert_triangle(graph, 2)
+            self.assert_triangle(graph, 1)
             self.assertTrue(graph.has_edge(1, 4))
         self.assertEqual(preparation["removed_self_loops"], 0)
         self.assertEqual(preparation["removed_self_loop_edges"], [])

@@ -34,8 +34,8 @@ def read_csv(path):
         return list(csv.DictReader(source))
 
 
-def unpack_snapshot(snapshot):
-    archive = Path("reports/t13_snapshot/inputs_and_runs.zip")
+def unpack_snapshot(snapshot, archive=Path("reports/t13_snapshot/inputs_and_runs.zip")):
+    archive = Path(archive)
     if sha256(archive) != archive.with_name("archive.sha256").read_text().split()[0]:
         raise ValueError("Изменился архив T13")
     with zipfile.ZipFile(archive) as source:
@@ -56,8 +56,8 @@ def unpack_snapshot(snapshot):
     return archive
 
 
-def calculate(snapshot, output):
-    archive = unpack_snapshot(snapshot)
+def calculate(snapshot, output, archive=Path("reports/t13_snapshot/inputs_and_runs.zip")):
+    archive = unpack_snapshot(snapshot, archive)
     tables = snapshot / "tables"
     manifest = json.loads((tables / "run_manifest.json").read_text())
     budgets = manifest["q_requested"]

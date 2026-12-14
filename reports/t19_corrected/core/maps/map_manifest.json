@@ -1,0 +1,75 @@
+{
+  "created_at_utc": "2026-12-14T15:44:05.225909+00:00",
+  "series_label": "T19 · исправленные единицы · OSM 14.12.2026",
+  "run_manifest_sha256": "6b81808752b91d78052c52b8eb0f1c57480a5694bdceb28492f3e7317145be79",
+  "script_sha256": "ea62de9f58cdb979e1c65ce92850e26badcdb24e8549a8df66a02dfe91e8c8bc",
+  "representative": "closest to median S1 at middle stage; ties: lowest run number",
+  "colors": "component rank within each frame, not persistent component identity",
+  "map_extent_m": 6164.728019872022,
+  "sources": {
+    "khamovniki_random": {
+      "runs_sha256": "8defb9a54dc715322d7aa68cac7035f2948c06b75fcea8ffcbd39726e5502611",
+      "summary_sha256": "ba9cf2640be0780fdb73f8a85fd2e49d9328e5739397909b25b2d359fb13076c",
+      "graph_sha256": "09e30dfa296b3e9714c3b16ca2c4bfa0d55f800f7385bf652668be2d474fee4a",
+      "boundary_sha256": "70f494dd9a09c3efabd24af88de227d39b6f56cc8cea5028887545256b7155d2",
+      "peak_candidates_requested": [
+        0.4
+      ],
+      "boundary_peak": false
+    },
+    "khamovniki_local": {
+      "runs_sha256": "aae5ff2756373fc32fe7cbc77c3e15c8f816db2b9a36897c75729359048f9475",
+      "summary_sha256": "173cfd612fe8a555a2e27c58144fa802b6b96057a212d6f983d19f83449ecf34",
+      "graph_sha256": "09e30dfa296b3e9714c3b16ca2c4bfa0d55f800f7385bf652668be2d474fee4a",
+      "boundary_sha256": "70f494dd9a09c3efabd24af88de227d39b6f56cc8cea5028887545256b7155d2",
+      "peak_candidates_requested": [
+        0.56
+      ],
+      "boundary_peak": false
+    },
+    "basmanny_random": {
+      "runs_sha256": "64d34f735909c390598bc229ee3d505227c08ad8b021d6f0dc6d4727a175b793",
+      "summary_sha256": "b118c16f22a6b611c020a69cad632868b39f3fe29e36c521f2153410c57d1975",
+      "graph_sha256": "26c6b7b2ab64b6274ea97d62f9fd65630a7bb8410fa052c9318ab612f3e232f8",
+      "boundary_sha256": "b808452862fcde900f8e572e01e56a5b2168f5fcc6b159ad761c05fb98792afa",
+      "peak_candidates_requested": [
+        0.0
+      ],
+      "boundary_peak": true
+    },
+    "basmanny_local": {
+      "runs_sha256": "08b1e42bee4ce5cf6250b9a62c3f47251b75795576f02336d04a70c4444f0f9e",
+      "summary_sha256": "b58a09f5226389d1a13943cb6df728d948ab5c67bad5d593a773853193257222",
+      "graph_sha256": "26c6b7b2ab64b6274ea97d62f9fd65630a7bb8410fa052c9318ab612f3e232f8",
+      "boundary_sha256": "b808452862fcde900f8e572e01e56a5b2168f5fcc6b159ad761c05fb98792afa",
+      "peak_candidates_requested": [
+        0.2
+      ],
+      "boundary_peak": false
+    }
+  },
+  "files": {
+    "all_closure_maps.pdf": "31690ac48f26d91990c0d262dbb254c1b24c9b00fcd12546b33b6cb8406fcc80",
+    "basmanny_local_after.png": "a232dd3cdb8890c602852dd063a945cbde18b41010be2765992586d652b4ecbf",
+    "basmanny_local_before.png": "5ff96ea37f30c55d31d759957d80ec32915b94c1443158fc6992d93e96e3ce8d",
+    "basmanny_local_near_threshold.png": "b3d0d03efbaacecebd0bf51a3faa89df7d2501fdcaae76d1dc8cd607689cd113",
+    "basmanny_local_stages.pdf": "bc114931cc64fb646a0e2d2ed7e5b3364b090261b3ff8c85ccff02f71d4d22e4",
+    "basmanny_local_stages.png": "99bca3cb208e4227cad146b13985245878d7f93e706f4a99e152e97a54804db6",
+    "basmanny_random_after.png": "4fbe0ec007ebb8c28f76b60c9fe3626171d5d45d5312292de9cfc69f6c2ab412",
+    "basmanny_random_before.png": "d706445fb947115db4559477d418ad54b810006091f42651a7f9f1cc5b74e667",
+    "basmanny_random_near_threshold.png": "e3a4735edac498cb1fe1e2d9e1139ceb465efb728f1d48dfc8ab506ec0c04f8b",
+    "basmanny_random_stages.pdf": "cdb1038c4e2c4590409cf3428915a4fbbfd553536ee7da43e457223c8029f8e0",
+    "basmanny_random_stages.png": "fc39b051da7ed4eab8176fce6a0bb73889faa12f3484dbfcee14b1f8d6f78202",
+    "khamovniki_local_after.png": "895b00a57ac4881325c0631a653a1b0b4912f7e378603599a9effde9121b1b80",
+    "khamovniki_local_before.png": "85ae1859dbf16bac591b3f030dcfde1fd1e6555a21e9691f3920b21b0324732b",
+    "khamovniki_local_near_threshold.png": "0cda4ea409a55ca6935f0209014c0bf4ba06f3b47e6eba7c6289f8d23aa73ba9",
+    "khamovniki_local_stages.pdf": "f666ca119206788f11018b2966f158e68cbc3e608b9b3cda9e7f9eb37115efe2",
+    "khamovniki_local_stages.png": "72cbe4cc0bbaf944ea2b75a2ef9e5042f886dfe0e21f1dee780e4fb04c0bcd66",
+    "khamovniki_random_after.png": "6718c2d615f89c50549aaa54705361fa07674df7f08825bb85abf536c1d6b146",
+    "khamovniki_random_before.png": "7d361a418da498afe1a891c0b3d99d668fbc94f20ee164d87a93cd9f7b4214a0",
+    "khamovniki_random_near_threshold.png": "77c2f5295c8b3591b6f30838e1e5fc65f088d25671208eac30230ad321a15328",
+    "khamovniki_random_stages.pdf": "172799900ae2753e58d4599435a876932c773c85ae07f0dfe9cc8c399a3025bd",
+    "khamovniki_random_stages.png": "5bc3c6823c8960935a68ca241f73b1e6f5dc1c32764a340a41e94253008772e5",
+    "map_index.csv": "48fe55108ddc56d82dc1312e09fdeae337a19702479629c1169be23dfea01805"
+  }
+}

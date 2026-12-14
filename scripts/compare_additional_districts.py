@@ -118,15 +118,17 @@ def plot(path, rows, x_field, xlabel, intervals=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--extension", type=Path, required=True)
+    parser.add_argument("--core-archive", type=Path, default=Path("reports/t13_snapshot/inputs_and_runs.zip"))
+    parser.add_argument("--core-comparison", type=Path, default=Path("reports/t14_comparison"))
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     curves, thresholds, topology, lengths = [], [], [], []
     with TemporaryDirectory() as directory:
         root = Path(directory) / "t13"
-        unpack_snapshot(root)
+        unpack_snapshot(root, args.core_archive)
         for snapshot, label in [(root, "основная"), (args.extension, "расширение")]:
             collect(snapshot, label, (100, 0.02, 20261118), curves, thresholds, topology, lengths)
-    for row in read_csv(Path("reports/t14_comparison/summary_curves.csv")):
+    for row in read_csv(args.core_comparison / "summary_curves.csv"):
         if row["basis"] == "length":
             lengths.append(dict(series="основная", district=row["district"], scenario=row["scenario"],
                                 budget=float(row["budget"]),

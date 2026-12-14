@@ -1,0 +1,76 @@
+{
+  "created_at_utc": "2026-12-14T15:44:11.563640+00:00",
+  "series_label": "T19 · исправленные единицы · OSM 14.12.2026",
+  "run_manifest_sha256": "64468dc3d1331dc27bd84d7c7f6fe4899a0d5e4c261eaaf2611deaebfaed774e",
+  "script_sha256": "ea62de9f58cdb979e1c65ce92850e26badcdb24e8549a8df66a02dfe91e8c8bc",
+  "representative": "closest to median S1 at middle stage; ties: lowest run number",
+  "colors": "component rank within each frame, not persistent component identity",
+  "map_extent_m": 6852.434142249652,
+  "sources": {
+    "arbat_random": {
+      "runs_sha256": "31cf9e8ee582b6f00572019303002ae59fdbdcbb8a2b6f2099cb824db5f5cf76",
+      "summary_sha256": "aaf9cd5e4ffe363d28734c9898621e8c8c6a99f2b72910cff2b44461bdd9148d",
+      "graph_sha256": "993e59edc55171592764fb435ff4dba58742bf83c5b18aa5a5031697889315d4",
+      "boundary_sha256": "a5e194a0262592f54d50c7e4de83441379b9a598544552697b2b72cc36b51cc8",
+      "peak_candidates_requested": [
+        0.16
+      ],
+      "boundary_peak": false
+    },
+    "arbat_local": {
+      "runs_sha256": "319f8db3ba012cfb5479aa130c1527ec16bc91c38ea597d8767a91a8678af1d5",
+      "summary_sha256": "501fc8416bbe69389b4a6183c5cdf59b28694061b51c5bf624be9064cd5b0b00",
+      "graph_sha256": "993e59edc55171592764fb435ff4dba58742bf83c5b18aa5a5031697889315d4",
+      "boundary_sha256": "a5e194a0262592f54d50c7e4de83441379b9a598544552697b2b72cc36b51cc8",
+      "peak_candidates_requested": [
+        0.26
+      ],
+      "boundary_peak": false
+    },
+    "maryino_random": {
+      "runs_sha256": "e7a26250c77ffeab4bfdb4c0efe9f53c781edab47e3aad103fa123809f93c25f",
+      "summary_sha256": "c421904911c61b5b2c53d26038fa647aaba6404fe0b251a292ffc73e815195f9",
+      "graph_sha256": "e39f7d99c2a0abd194a73270c23698f836c9883c61c53be8dd9074f4d7d7b7f1",
+      "boundary_sha256": "d2fcad6628dde2bb3528ea6e29919128c006e5ae8280f78794fe4553d3f33213",
+      "peak_candidates_requested": [
+        0.34,
+        0.36
+      ],
+      "boundary_peak": false
+    },
+    "maryino_local": {
+      "runs_sha256": "2614ef1e1a2421c7ee7be14b746d55d00519693356aa0126b70a87ecbd5361c6",
+      "summary_sha256": "1e6a5d7712236349970d2ea15382f0de5690424251d3e6b56902674eb61e2eb9",
+      "graph_sha256": "e39f7d99c2a0abd194a73270c23698f836c9883c61c53be8dd9074f4d7d7b7f1",
+      "boundary_sha256": "d2fcad6628dde2bb3528ea6e29919128c006e5ae8280f78794fe4553d3f33213",
+      "peak_candidates_requested": [
+        0.26
+      ],
+      "boundary_peak": false
+    }
+  },
+  "files": {
+    "all_closure_maps.pdf": "207c0e35336f7578ea4786ff4fa047185f40289cf1408f50067312f4e6cc3725",
+    "arbat_local_after.png": "5652d81b12f10ce06c8d0f146870eeb1224dd8faedc2169acec3721b1dfaeb39",
+    "arbat_local_before.png": "5565703585a145b962361856b37fcfe46ef25e08f64b04f98964ac91c02ceda7",
+    "arbat_local_near_threshold.png": "0285fe3aa6c3a98ae56689303ae87334fe7c6c3f40715adf79370731e7032151",
+    "arbat_local_stages.pdf": "ed4c4f45a94cadad1c42158e26bc7df2b2f4011683920cbfab60c49cb00add9c",
+    "arbat_local_stages.png": "e8c5db386644f5e4b8a31dc21baf31c2d775c93e9ca03c704abc4d0c9c263688",
+    "arbat_random_after.png": "4b1ba1c98e7735d6b6571ff53cf827e266411bb83d571379b2cf5c364c052cbc",
+    "arbat_random_before.png": "f006a56538e22dbb7aaefd22d616639d4ec245ce052ce2554d2dc7d7dd24c0d0",
+    "arbat_random_near_threshold.png": "179579a6aeb1f71221ceabed36468b93f1343666e9ba619690c05aebacd60fd2",
+    "arbat_random_stages.pdf": "07c0e041c5d674a4ec63ffdfe94c7e5d6937fb6e8516429e695bdb09c0d88329",
+    "arbat_random_stages.png": "a9ba05eff2f791ad5a816f06860bafa61098374ce4cdb516fc514a3d357cc805",
+    "map_index.csv": "f06d690c2da2c33e3692832f8c1e551ca71463233a0dd3375d476aaf27b002b6",
+    "maryino_local_after.png": "fcd6cb8c1cd616997c065ef8931f036b05dfc230f6adceccb9884d47ae6525a0",
+    "maryino_local_before.png": "f8b193b9ec122713aaf226e9073ec50fe20eef4df24857aff605b1ad129742b5",
+    "maryino_local_near_threshold.png": "8e24bab43da26735664964b1a5132afd8a08be97714347557d163c4d466f4b23",
+    "maryino_local_stages.pdf": "fc593be57d393b3a73388e2f6baeddba629c383ba2377f08bf496270f6157c9a",
+    "maryino_local_stages.png": "41848ec3abbf316d0ab2546d7c89421c86273f1bd7a48811a736cf47c78c7058",
+    "maryino_random_after.png": "06ad579ff79f4fec9f28e571dc1fef46778649fc427ffe2c004cfa00ad835231",
+    "maryino_random_before.png": "2972c22327f399c6dd24d23da50c9029ff9536ca306d880b85242b33fae9d261",
+    "maryino_random_near_threshold.png": "7641dc1b53498086a0a38df013b3bdd0b35b44eb93eec27828cd595293c8c5fa",
+    "maryino_random_stages.pdf": "4def413daed0f5b98327a99a297ced1dda53f1efc8e8040e72cd0873294f137e",
+    "maryino_random_stages.png": "d62ae7519ddf23fb6337f48404eabaab67945b5b54f074cd379e33b8282ed039"
+  }
+}
