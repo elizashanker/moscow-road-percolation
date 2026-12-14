@@ -26,8 +26,8 @@ def verify_hash(path, expected):
         raise ValueError(f"{path}: SHA-256 {actual}, ожидалось {expected}")
 
 
-def verify_inputs(manifest, source, data):
-    verify_hash(source / "configs/experiment.toml", manifest["config_sha256"])
+def verify_inputs(manifest, source, data, config=None):
+    verify_hash(config or source / "configs/experiment.toml", manifest["config_sha256"])
     for key, path in {
         "runner": "scripts/run_experiments.py",
         "simulation": "src/road_percolation/simulation.py",
@@ -123,6 +123,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--source", type=Path, default=Path("."))
+    parser.add_argument("--config", type=Path)
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--reference", type=Path)
     parser.add_argument("--rerun", type=Path)
@@ -131,7 +132,7 @@ def main():
         parser.error("--reference и --rerun указываются вместе")
     try:
         manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-        verify_inputs(manifest, args.source, args.data)
+        verify_inputs(manifest, args.source, args.data, args.config)
         print("SHA-256 входных файлов и исходного кода совпали.")
         if args.reference is not None:
             for filename, result in compare_tables(manifest, args.reference, args.rerun).items():

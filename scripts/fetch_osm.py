@@ -212,7 +212,7 @@ def publish_results(root, staging, results):
         raise
 
 
-def _validate_configuration(districts):
+def _validate_configuration(districts, specs):
     if not isinstance(districts, list) or not districts:
         raise ValueError("В конфигурации нужен непустой список districts")
     slugs = set()
@@ -221,7 +221,7 @@ def _validate_configuration(districts):
             raise ValueError("Каждый район должен быть таблицей с полями district.slug и district.name")
         slug = district.get("slug")
         name = district.get("name")
-        if not isinstance(slug, str) or slug not in BOUNDARIES or slug in slugs:
+        if not isinstance(slug, str) or slug not in specs or slug in slugs:
             raise ValueError(f"district.slug должен указывать на известный район без повторов: {slug!r}")
         if not isinstance(name, str) or not name.strip():
             raise ValueError(f"Для района {slug} нужно непустое поле district.name")
@@ -249,9 +249,10 @@ def _validate_configuration(districts):
 
 
 def _preflight(root, districts, boundary_specs=None):
-    _validate_configuration(districts)
+    specs = BOUNDARIES | (boundary_specs or {})
+    _validate_configuration(districts, specs)
     # Проверяем оба района, даже если в конфигурации выбран один.
-    paths_by_slug = {slug: output_paths(root, slug) for slug in BOUNDARIES}
+    paths_by_slug = {slug: output_paths(root, slug) for slug in specs}
     for slug, paths in paths_by_slug.items():
         for kind in ("directed", "all_edges", "main", "metadata"):
             path = paths.get(kind)
@@ -263,7 +264,7 @@ def _preflight(root, districts, boundary_specs=None):
     boundaries = {}
     for district in districts:
         slug = district["slug"]
-        expected = (boundary_specs or BOUNDARIES)[slug]
+        expected = specs[slug]
         if not isinstance(expected, tuple) or len(expected) != 3:
             raise ValueError(f"Для {slug} нужны OSM ID, название и SHA-256 границы")
         osm_id, name, digest = expected

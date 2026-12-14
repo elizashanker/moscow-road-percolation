@@ -52,8 +52,8 @@ def read_or_fetch(session, directory, district):
     return cached
 
 
-def validate_boundary(row, slug):
-    osm_id, name, _ = EXPECTED[slug]
+def validate_boundary(row, slug, expected_boundaries=EXPECTED):
+    osm_id, name, _ = expected_boundaries[slug]
     expected = {
         "osm_type": "relation", "osm_id": osm_id, "name": name,
         "class": "boundary", "type": "administrative", "admin_level": "8",
@@ -73,7 +73,7 @@ def validate_boundary(row, slug):
     return polygon
 
 
-def make_snapshot(cached, slug):
+def make_snapshot(cached, slug, expected_boundaries=EXPECTED):
     if len(cached["results"]) != 1:
         raise ValueError(f"{slug}: expected one candidate, got {len(cached['results'])}")
     row = cached["results"][0]
@@ -87,7 +87,7 @@ def make_snapshot(cached, slug):
         query_url=cached["url"],
         retrieved_at_utc=cached["retrieved_at_utc"],
     )
-    polygon = validate_boundary({**properties, "geometry": row["geojson"]}, slug)
+    polygon = validate_boundary({**properties, "geometry": row["geojson"]}, slug, expected_boundaries)
     feature = {"type": "Feature", "properties": properties, "geometry": row["geojson"]}
     return json_bytes({"type": "FeatureCollection", "features": [feature]}), polygon
 
