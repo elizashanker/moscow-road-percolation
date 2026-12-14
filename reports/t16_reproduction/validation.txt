@@ -1,0 +1,10 @@
+khamovniki/random: 5100 rows in 1.16 s
+khamovniki/local: 5100 rows in 1.19 s
+basmanny/random: 5100 rows in 1.53 s
+basmanny/local: 5100 rows in 1.58 s
+
+SHA-256 входных файлов и исходного кода совпали.
+runs_khamovniki_random.csv: побайтовое совпадение
+runs_khamovniki_local.csv: побайтовое совпадение
+runs_basmanny_random.csv: побайтовое совпадение
+runs_basmanny_local.csv: побайтовое совпадение
