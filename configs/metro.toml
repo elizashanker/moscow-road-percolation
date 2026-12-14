@@ -1,0 +1,13 @@
+[metro]
+districts = ["khamovniki", "basmanny"]
+scenarios = ["random", "local"]
+runs = [1]
+q_requested = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+point_rule = "shared_main_and_pedestrian_nodes"
+closure_match = "same_osm_way_and_endpoint_ids"
+boarding = "mapped_entrance_inside_district"
+period = "daytime_open"
+# Группы пересадок Московского метро, подтвержденные официальной схемой.
+transfer_groups = [
+  "7588573", "7588576", "7588557", "7588574", "7588549", "8119260",
+]
