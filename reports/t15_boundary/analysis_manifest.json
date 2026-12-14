@@ -1,0 +1,40 @@
+{
+  "created_at_utc": "2026-12-14T11:47:32.813534+00:00",
+  "snapshot": "T13_2026-12-14",
+  "archive_sha256": "5a94bc61579ed46b5016ee0767c75a6330999938d37e5814d13085b151919467",
+  "source_manifest_sha256": "6f0de576aa488ac25185c015f33eda95e85d2bc4594f2e0476b69ae820f69336",
+  "config_sha256": "ac16c7341ff9c6ef4926ee4dc38918816c2a82b3612da45f8b8b52e269ec6115",
+  "buffer_m": 500,
+  "bootstrap_seed": 20261215,
+  "bootstrap_samples": 2000,
+  "bootstrap": "paired resampling of whole trajectories, same weights across models and q",
+  "denominator": "original MAIN nodes only, including initial isolates",
+  "closed_units": "same MAIN edges; all mapped raw segments deleted together; all other edges remain open",
+  "git_commit": "c15605571f3aa90aa0e1e8afe739568085a549c3",
+  "code_sha256": {
+    "scripts/run_boundary_check.py": "909b8539b064deb1311a259e0e21522aa40ff58164231a29d35376167c2b89b7",
+    "src/road_percolation/buffer_network.py": "d1967782f23288c44fc0f70886f5cafb28ab80c0908114e7b16e8b62ef7b3948",
+    "src/road_percolation/boundary.py": "22c2d54d767e107a2dad6204e94dfd0f70d7455cc5a30bbfc87f9b61fb09c668",
+    "src/road_percolation/simulation.py": "f8b72139ea724405c576100aa253eaacb74b53afc63a60d997a04098b12abd58"
+  },
+  "files": {
+    "basmanny_mapping.json": "158815958ec84b0c8d87ed69a89b88eb8dfc1b82d452c41876ab8a24f5e756dd",
+    "boundary_curves.png": "eef1ad7a09b082c571502f151b051c86ed99aaddab896457d42d80532696540b",
+    "boundary_gains.png": "3eef9400218931de305810801c8c1f08de102daff255b4f658fc1b51b3557050",
+    "boundary_sensitivity.csv": "ecb243edf0f2a65f869fb2f527aa7cf94db69862b954456958f38e620d0753c2",
+    "detour_examples.json": "f170e8d29cbefdf18cc4f430474a4cf887f468e75c82ea4b46ab68075a508bda",
+    "detour_examples.png": "12e7881bcf2908603d81b0e8f0fd5fcbd0e2232e5b50fedd8d3c376fd0e62b39",
+    "khamovniki_mapping.json": "c038415c94eac98005fc04ebb09cc5ee2aca0f53ebcf1e6343b869be197ec95f",
+    "paired_gains.csv": "f15f5d4398e93b933f82ca5d7f5b57036fe10563bf2022375fad5d1a459fa812",
+    "paired_runs.csv": "549a8d74d026a268e76f97546d20d0a42144629f9112ab5500ee15671d7f3f47",
+    "thresholds.csv": "54839a32c60381e6bf9cfe6b8452bea160f20ac0747df2ce7870b970d504d33d"
+  },
+  "python": "3.13.7",
+  "versions": {
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.11.2"
+  }
+}
